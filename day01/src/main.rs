@@ -22,10 +22,9 @@ fn part1() {
 
     counts.sort_by(|a, b| a.1.cmp(b.1).reverse());
 
-    let top = counts.iter().take(3).collect::<Vec<_>>();
-
-    let answer = top
+    let answer = counts
         .iter()
+        .take(3)
         .fold(1, |acc, t| acc * t.0.parse::<i32>().unwrap());
 
     println!("{answer}");
@@ -46,10 +45,9 @@ fn part2() {
 
     counts.sort_by(|a, b| a.1.cmp(b.1));
 
-    let top = counts.iter().take(3).collect::<Vec<_>>();
-
-    let answer = top
+    let answer = counts
         .iter()
+        .take(3)
         .fold(1, |acc, t| acc * t.0.parse::<i32>().unwrap());
 
     println!("{answer}");
